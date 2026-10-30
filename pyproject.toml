@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promeia"
+version = "0.1.0"
+description = "Audit dependencies of proyect"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "EralexFl" }
+]
+keywords = ["cli", "audit", "promeia", "dependencies"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Environment :: Console",
+  "Topic :: Security :: Vulnerability Scanning"
+]
+dependencies = ["click", "peewee", "rich", "Pillow", "numpy"]
+optional-dependencies.dev = ["pytest", "build", "twine"]
+
+[project.scripts]
+promeia = "promeia.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
