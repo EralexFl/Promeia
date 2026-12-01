@@ -1,6 +1,5 @@
 from __future__ import annotations
 from promeia.models.database import Dependency, db
-from promeia.models import Vulnerability
 from promeia.models.packages import PackageMetadata, PackageVulnerability
 from promeia.core.concurrency import run_parallel
 from promeia.core.api.npm import get_package_metadata as get_npm_package_metadata
