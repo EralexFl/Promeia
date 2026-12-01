@@ -18,11 +18,11 @@ Full audit from target directory.
 def cli():
     pass
 
-
 @cli.command("audit", help=HELP_AUDIT, epilog="Example: promeia audit [path]")
 @click.option("-v", "--verbose", is_flag=True, help="Enable verbose process output.")
 @click.option("-t", "--thread", type=int, help="Number of worker threads.")
 @click.option("-o", "--output", type=Path, help="Output file.")
+@click.option("-f", "--format", type=str, help="Output format.")
 @click.argument("path", default=".", type=click.Path(exists=True, file_okay=False, dir_okay=True, path_type=Path))
 def audit(path: Path, **kwargs) -> None:
     audit_command(path, **kwargs)
