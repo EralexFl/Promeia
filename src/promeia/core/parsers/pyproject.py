@@ -46,6 +46,7 @@ def parse_pyproject(file_path: Path) -> tuple[Project, list[Dependency]]:
         name=project_name,
         version=project_version,
         path=str(file_path.parent.resolve()),
+        manifest_path=str(file_path.resolve()),
         ecosystem="pypi",
     )
 

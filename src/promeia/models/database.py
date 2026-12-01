@@ -56,6 +56,7 @@ class Project(BaseModel):
     path = CharField()
     score = IntegerField(null=True, default=100)
     ecosystem = CharField(default="PyPI")
+    manifest_path = CharField(default="")
     create_at = DateTimeField(default=datetime.now)
 
 

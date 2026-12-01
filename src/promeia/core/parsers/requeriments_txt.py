@@ -31,6 +31,7 @@ def parse_requirements_txt(file_path: Path) -> tuple[Project, list[Dependency]]:
         name=parent_dir.name,
         version="0.0.0",
         path=str(parent_dir),
+        manifest_path=str(file_path.resolve()),
         ecosystem="pypi",
     )
 
