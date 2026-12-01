@@ -8,7 +8,7 @@ from rich.panel import Panel
 from rich.table import Table
 from promeia.models.database import Dependency, Project
 from promeia.core.auditor.scorer import OUTDATED_THRESHOLDS
-from promeia.ui.commons.functions import days_to_string
+from promeia.ui.commons.functions import days_to_string,format_date
 
 
 def resolve_recommended_version(dep: Dependency) -> str:
@@ -92,7 +92,7 @@ def render_dashboard(
             for vulnerability in dep.vulnerabilities:
                 table_vulnerabilities.add_row(
                     dep.name,
-                    dep.dep_type,
+                    dep.dep_type.upper(),
                     f"[bold {get_severity_color(vulnerability.severity)}]{vulnerability.severity}[/]",
                     vulnerability.osv_id or "-",
                     vulnerability.fixed_version or "-",
@@ -103,7 +103,7 @@ def render_dashboard(
                 if dep.lag_days > days:
                     table_outdated.add_row(
                         dep.name,
-                        dep.dep_type,
+                        dep.dep_type.upper(),
                         dep.resolved_version or '-',
                         f"[bold {get_severity_color(level)}]{level}[/]",
                         days_to_string(dep.lag_days),
@@ -115,16 +115,16 @@ def render_dashboard(
             level = dep.stale
             table_stale.add_row(
                 dep.name,
-                dep.dep_type,
+                dep.dep_type.upper(),
                 f"[bold {get_severity_color(level)}]{level}[/]",
-                datetime.fromisoformat(dep.latest_update).strftime("%m/%d/%Y"),
+                format_date(datetime.fromisoformat(dep.latest_update)),
                 days_to_string(dep.last_release_days)
             )
 
         if dep.is_deprecated:
             table_deprecations.add_row(
                 dep.name,
-                dep.dep_type,
+                dep.dep_type.upper(),
                 "[bold red]DEPRECATED[/]",
             )
 
@@ -132,14 +132,14 @@ def render_dashboard(
             target_ver = dep.resolved_version or dep.latest_version
             table_wildcards.add_row(
                 dep.name,
-                dep.dep_type,
+                dep.dep_type.upper(),
                 dep.version_spec,
                 f"^{target_ver}"
             )
 
     summary_text = (
         f"[bold]Project:[/] [cyan]{project.name}[/]  |  "
-        f"[bold]Ecosystem:[/] [blue]{project.ecodasystem}[/]  |  "
+        f"[bold]Ecosystem:[/] [blue]{project.ecosystem}[/]  |  "
         f"[bold]Version:[/] {project.version}\n"
         f"[bold]Path:[/] {project.path}\n"
         f"[bold]Wildcards:[/] {len(table_wildcards.rows)}  |  "
