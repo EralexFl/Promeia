@@ -1,8 +1,9 @@
 from __future__ import annotations
+from datetime import date,datetime
 
 def days_to_string(days: int) -> str:
     """Format days into a human-readable string."""
-    if days < 0:
+    if days is None or days < 0:
         return f"0 days"
 
     years = days // 365
@@ -26,5 +27,20 @@ def days_to_string(days: int) -> str:
   
     return " ".join(parts) if parts else f"{days} days"
 
+def format_date(date_obj: str|date| datetime | None) -> str:
+    if not date_obj:
+        return "N/A"
+    
+    if isinstance(date_obj, str):
+        try:
+            parsed = datetime.fromisoformat(date_obj.replace("Z", "+00:00"))
+            return parsed.strftime("%m/%d/%Y") 
+        except ValueError:
+            return date_obj
+        
+    if isinstance(date_obj, (date, datetime)): 
+        return date_obj.strftime("%m/%d/%Y")
+    
+    return "N/A"
 
     

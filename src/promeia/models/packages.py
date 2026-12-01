@@ -8,6 +8,9 @@ class DependencyType(str, Enum):
     PEER = "peer"
     OPTIONAL = "optional"
 
+    def __str__(self) -> str:
+        return (self.value).upper()
+
 @dataclass
 class ScorePenalty:
     """Represents a discrete security score deduction applied to a dependency."""
