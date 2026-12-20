@@ -69,6 +69,7 @@ def cli():
 @click.option("--fail-on-outdated-days", type=click.IntRange(min=0), help="Fail if an outdated dependency is more than N days behind.")
 @click.option("--fail-on-wildcard", is_flag=True, help="Fail on '*' or 'latest' specifiers.")
 @click.option("--no-dashboard", is_flag=True, help="Skip the terminal dashboard.")
+-click.option("--no-header", is_flag=True, help="Hide report headers in output.")
 @click.argument("path", default=".", type=click.Path(exists=True, file_okay=False, dir_okay=True, path_type=Path))
 @click.pass_context
 def audit(ctx: click.Context, path: Path, **kwargs) -> None:
