@@ -1,11 +1,12 @@
 from promeia.models.database import Project, Dependency, Vulnerability
-from promeia.ui.reporterer.md import generate_report, _safe_format_date, _get_status_badge
+from promeia.ui.commons.functions import format_date
+from promeia.ui.reporterer.md import generate_report, _get_status_badge
 
 
-def test_safe_format_date():
-    assert _safe_format_date(None) == "N/A"
-    assert _safe_format_date("") == "N/A"
-    assert _safe_format_date("invalid-date") == "invalid-date"
+def testformat_date():
+    assert format_date(None) == "N/A"
+    assert format_date("") == "N/A"
+    assert format_date("invalid-date") == "invalid-date"
 
 
 def test_get_status_badge():
@@ -75,7 +76,7 @@ def test_generate_markdown_audit_report():
     assert "Overall Security Posture:** 45/100" in report
     assert "ACTION REQUIRED" in report
     assert "| Audited Dependencies | 5 | Scanned |" in report
-    assert "| Vulnerabilities (CVE/OSV) | 1 | 🔴 Action Required |" in report
+    assert "| Vulnerabilities (OSV) | 1 | 🔴 Action Required |" in report
 
     # 2. Recommended Action Plan
     assert "## 2. Recommended Action Plan" in report
@@ -85,7 +86,7 @@ def test_generate_markdown_audit_report():
     assert "[P3 - Low]" in report
 
     # 3. Findings tables
-    assert "## 3. Security Vulnerabilities (OSV / CVE)" in report
+    assert "## 3. Security Vulnerabilities (OSV)" in report
     assert "GHSA-j8r2-6x86-q33q" in report
     assert "2.31.0" in report
 

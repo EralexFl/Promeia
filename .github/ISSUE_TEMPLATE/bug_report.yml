@@ -1,0 +1,99 @@
+name: Bug report
+description: Report a bug or unexpected behavior in Promeia
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill out the sections below
+        so we can reproduce and fix the issue quickly.
+
+        > **Security vulnerabilities?** Do NOT open a public issue.
+        > Follow [SECURITY.md](../blob/dev/SECURITY.md) instead.
+
+  - type: input
+    id: version
+    attributes:
+      label: Promeia version
+      description: Output of `promeia --version`
+      placeholder: "promeia version 0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other (describe in the steps)
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      description: Output of `python --version`
+      placeholder: "Python 3.12.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: Installation method
+      options:
+        - pip
+        - pipx
+        - uv
+        - From source
+        - GitHub Action
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Command(s) you ran and what you did before the error happened.
+      placeholder: |
+        1. Run `promeia audit /path/to/project`
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened, including the full error message.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Terminal output / logs
+      description: |
+        Paste the relevant output. It will be automatically formatted as code.
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this bug has not been reported yet
+          required: true

@@ -117,7 +117,7 @@ def render_dashboard(
                 dep.name,
                 dep.dep_type.upper(),
                 f"[bold {get_severity_color(level)}]{level}[/]",
-                format_date(datetime.fromisoformat(dep.latest_update)),
+                format_date(dep.latest_update),
                 days_to_string(dep.last_release_days)
             )
 
@@ -142,6 +142,8 @@ def render_dashboard(
         f"[bold]Ecosystem:[/] [blue]{project.ecosystem}[/]  |  "
         f"[bold]Version:[/] {project.version}\n"
         f"[bold]Path:[/] {project.path}\n"
+        f"[bold]Audited:[/] {project.audit_date or 'N/A'}  |  "
+
         f"[bold]Wildcards:[/] {len(table_wildcards.rows)}  |  "
         f"[bold]Vulnerabilities:[/] {len(table_vulnerabilities.rows)}  |  "
         f"[bold]Outdated:[/] {len(table_outdated.rows)}  |  "
