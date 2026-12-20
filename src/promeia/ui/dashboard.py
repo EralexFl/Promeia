@@ -142,6 +142,8 @@ def render_dashboard(
         f"[bold]Ecosystem:[/] [blue]{project.ecosystem}[/]  |  "
         f"[bold]Version:[/] {project.version}\n"
         f"[bold]Path:[/] {project.path}\n"
+        f"[bold]Audited:[/] {project.audit_date or 'N/A'}  |  "
+
         f"[bold]Wildcards:[/] {len(table_wildcards.rows)}  |  "
         f"[bold]Vulnerabilities:[/] {len(table_vulnerabilities.rows)}  |  "
         f"[bold]Outdated:[/] {len(table_outdated.rows)}  |  "
