@@ -68,8 +68,7 @@ def scan_project(dir_path: Path, verbose: bool = False) -> list[tuple[Project, l
                     Dependency.bulk_create(dependencies)
                     results.append((project, dependencies))
 
-               
-        if loader:     
+        if loader:
             if not file_found:
                 loader.fail("No dependencies file found")
             elif file_found and project:
@@ -77,7 +76,7 @@ def scan_project(dir_path: Path, verbose: bool = False) -> list[tuple[Project, l
                     f"Project [bold cyan]{project.name} v{project.version}[/bold cyan]: "
                     f"{len(dependencies)} dependencies registered"
                 )
-            
+
     finally:
         if loader:
             loader.stop()

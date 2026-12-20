@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest a new feature or improvement for Promeia
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an idea! Describe the problem first, then the solution.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem does this feature solve? Which workflow is blocked or painful?
+      placeholder: "As a user I want to ... because ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How do you think it should work? Include example CLI usage if applicable.
+      placeholder: |
+        `promeia audit --fail-on critical` could ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workaround or alternative you tried or considered.
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Links, screenshots, ecosystem references (e.g. how npm/pip handle this).
+    validations:
+      required: false
