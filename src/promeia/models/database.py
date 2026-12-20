@@ -57,6 +57,7 @@ class Project(BaseModel):
     score = IntegerField(null=True, default=100)
     ecosystem = CharField(default="PyPI")
     manifest_path = CharField(default="")
+    audit_date = CharField(default="")  # Date when audit was performed
     create_at = DateTimeField(default=datetime.now)
 
 
