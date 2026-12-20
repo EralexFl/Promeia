@@ -44,7 +44,7 @@ def test_generate_html_clean_project():
     assert "<!DOCTYPE html>" in html_out
     assert "<title>Security Audit Report - clean-app</title>" in html_out
     assert "PASS" in html_out
-    assert "Audited with <strong>Promeia SCA Engine</strong>" in html_out
+    assert "Audited with <strong>Promeia</strong>" in html_out
     assert "Google OSV" in html_out
     assert "Audited Dependencies" in html_out
     assert "✔ No issues found." in html_out
