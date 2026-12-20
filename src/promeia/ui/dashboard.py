@@ -117,7 +117,7 @@ def render_dashboard(
                 dep.name,
                 dep.dep_type.upper(),
                 f"[bold {get_severity_color(level)}]{level}[/]",
-                format_date(datetime.fromisoformat(dep.latest_update)),
+                format_date(dep.latest_update),
                 days_to_string(dep.last_release_days)
             )
 
