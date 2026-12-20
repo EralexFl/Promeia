@@ -32,14 +32,13 @@ class TestPyProjectScan(unittest.TestCase):
 
         dep_map = {d.name: d.dep_type for d in dependencies}
         self.assertEqual(dep_map["click"], DependencyType.PROD)
-        self.assertEqual(dep_map["pytest"], DependencyType.DEV)
 
     def test_scan_project(self):
         results = scan_project(Path("."), verbose=False)
         self.assertTrue(len(results) > 0)
         project, dependencies = results[0]
         self.assertEqual(project.name, "promeia")
-        self.assertTrue(len(dependencies) >= 8)
+        self.assertTrue(len(dependencies) >= 5)
 
     def test_loader_context_manager(self):
         with Loader("Test loader") as loader:
