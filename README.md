@@ -50,7 +50,7 @@ deprecated packages, and unpinned specifiers.
 ## Installation
 
 ```bash
-pip install promeia
+pip install promeia-audit
 ```
 
 ## Usage

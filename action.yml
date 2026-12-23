@@ -75,7 +75,7 @@ runs:
 
     - name: Install Promeia
       shell: bash
-      run: python -m pip install "promeia${{ inputs.version }}"
+      run: python -m pip install "promeia-audit${{ inputs.version }}"
 
     - name: Run audit
       id: audit

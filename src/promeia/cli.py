@@ -51,7 +51,7 @@ STALE_CHOICES = ["none", "stale", "abandoned"]
 
 
 @click.group(context_settings={"help_option_names": ["-h", "--help"], "max_content_width": 100}, help=HELP_MAIN)
-@click.version_option(None, "-v", "--version", package_name="promeia", message="%(prog)s version %(version)s")
+@click.version_option(None, "-v", "--version", package_name="promeia-audit", message="%(prog)s version %(version)s")
 def cli():
     pass
 

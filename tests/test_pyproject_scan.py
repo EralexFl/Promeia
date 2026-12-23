@@ -26,7 +26,7 @@ class TestPyProjectScan(unittest.TestCase):
         pyproject_path = Path("pyproject.toml")
         project, dependencies = parse_pyproject(pyproject_path)
 
-        self.assertEqual(project.name, "promeia")
+        self.assertEqual(project.name, "promeia-audit")
         self.assertEqual(project.version, "0.1.0")
         self.assertEqual(project.ecosystem, "pypi")
 
@@ -37,7 +37,7 @@ class TestPyProjectScan(unittest.TestCase):
         results = scan_project(Path("."), verbose=False)
         self.assertTrue(len(results) > 0)
         project, dependencies = results[0]
-        self.assertEqual(project.name, "promeia")
+        self.assertEqual(project.name, "promeia-audit")
         self.assertTrue(len(dependencies) >= 5)
 
     def test_loader_context_manager(self):
