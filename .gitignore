@@ -34,3 +34,6 @@ Thumbs.db
 
 # Documentation
 docs/
+
+# Local publish script (may contain a PyPI token)
+publish_local.sh

@@ -27,7 +27,7 @@ class TestPyProjectScan(unittest.TestCase):
         project, dependencies = parse_pyproject(pyproject_path)
 
         self.assertEqual(project.name, "promeia-audit")
-        self.assertEqual(project.version, "0.1.0")
+        self.assertEqual(project.version, "0.1.0b1")
         self.assertEqual(project.ecosystem, "pypi")
 
         dep_map = {d.name: d.dep_type for d in dependencies}
